@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HELIX — Waitlist</title>
+  <meta name="description" content="HELIX waitlist. Private command layer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #080C12;
+      --bg-surface: #0D1117;
+      --text-primary: #F0EEE9;
+      --text-secondary: #9BA3AF;
+      --text-muted: #4B5563;
+      --border: #1F2937;
+      --accent: #3D8EF0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .helix-waitlist {
+      width: min(560px, 100%);
+      text-align: center;
+    }
+
+    .helix-headline {
+      margin: 0 0 24px 0;
+      font-size: clamp(56px, 12vw, 108px);
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .helix-subtext {
+      margin: 0 auto 56px auto;
+      max-width: 420px;
+      font-size: clamp(15px, 2.2vw, 18px);
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .helix-form {
+      display: flex;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .helix-input {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.4;
+      outline: none;
+      transition: box-shadow 150ms ease;
+    }
+
+    .helix-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .helix-input:focus {
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .helix-cta {
+      padding: 0 28px;
+      background-color: var(--text-primary);
+      color: var(--bg-deep);
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .helix-cta:hover {
+      background-color: #ffffff;
+    }
+
+    .helix-cta:active {
+      background-color: #E6E4DF;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 480px) {
+      .helix-form {
+        flex-direction: column;
+      }
+
+      .helix-cta {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="helix-waitlist">
+    <h1 class="helix-headline">HELIX</h1>
+    <p class="helix-subtext">A private command layer is being assembled. Leave your email to be considered.</p>
+    <form class="helix-form" action="#" method="post">
+      <label for="email" class="visually-hidden">Email address</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        class="helix-input"
+        placeholder="Email address"
+        autocomplete="email"
+        required
+      >
+      <button type="submit" class="helix-cta">Request access</button>
+    </form>
+  </main>
+</body>
+</html>
